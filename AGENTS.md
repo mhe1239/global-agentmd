@@ -8,9 +8,9 @@
 - 문서 구조와 작업 기록 방식은 [Austin Docs Architecture](https://github.com/EunHyeokJung/austin-docs-architecture)를 원본으로 삼는다. 필요한 프로젝트에서는 `AGENTS.md`, 구조·명세·제품 문서, TODO 색인, 작업 보고서를 코드와 함께 최신 상태로 유지한다.
 - 두 원본은 공통 기준이다. 시스템·개발자·사용자 지시와 프로젝트별 지침이 우선하며, 프로젝트 및 두 원본 외에 없는 문서 구조나 기능을 임의로 추가하지 않는다.
 
-## 이 저장소의 문서 규칙 (docs)
+## `docs/`가 있는 저장소의 문서 규칙
 
-Austin Docs Architecture를 `docs/`에 적용했다.
+`docs/01-folder-architecture.md`가 있는 저장소에만 적용한다. Austin Docs Architecture를 `docs/`에 적용한 구조다.
 
 - 매 세션 작업 전에 읽는다: `docs/01-folder-architecture.md`, `docs/02-specs.md`, `docs/03-product-plan.md`, `docs/todo/00-todo-list.md`
 - 요청과 관련된 TODO가 있으면 해당 `docs/todo/*.md`를 읽고 사용자에게 먼저 알린 뒤 이번 범위에 함께 반영할지 묻는다. 사용자가 분리를 원하면 건드리지 않는다.
@@ -49,7 +49,11 @@ Austin Docs Architecture를 `docs/`에 적용했다.
 
 ## 검증
 
-- 따로 만들기
+- 프로젝트의 언어·프레임워크를 먼저 확인하고, 그 생태계에 맞는 검증만 가져온다. 다른 언어의 도구를 섞거나 새 도구·의존성을 설치하지 않는다.
+- 검증 명령은 저장소 설정에서 찾는다(지침 파일, README, `package.json` scripts, `Makefile`, `pyproject.toml`, CI 설정 등). 설정이 없으면 그 언어의 표준 방식(예: Python은 `pytest`·import 확인, JS/TS는 `npm test`·`tsc`, Go는 `go test`·`go vet`)을 쓴다.
+- 변경한 부분의 테스트부터 실행하고, 필요할 때 lint·타입 검사·빌드·전체 테스트로 넓힌다.
+- 완료를 주장하기 전에 직접 실행해 확인한다. 실행하지 못한 항목은 "미확인"으로 보고한다.
+- 테스트를 건너뛰거나 지우거나 기대값을 바꿔 통과시키지 않는다.
 
 ## Git 및 GitHub 안전
 
